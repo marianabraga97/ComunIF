@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendário Acadêmico 2026 · ComunIF</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/calendario.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/ifsp.favicon.png">
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="index.html">
+    <img src="img/ifsp.favicon.png" alt="Logo do IFSP" class="logo">
+    <div class="marca-texto">
+      <strong>ComunIF</strong>
+      <span>Campus Bragança Paulista</span>
+    </div>
+  </a>
+
+  <button type="button" class="btn-menu" id="btn-menu" aria-label="Abrir menu" aria-expanded="false">
+    <i data-lucide="menu"></i>
+  </button>
+
+  <nav class="menu" id="menu">
+    <a href="inicio.html"><i data-lucide="house"></i> Início</a>
+    <a href="inicio.html#avisos"><i data-lucide="megaphone"></i> Avisos</a>
+    <a href="grupos.html"><i data-lucide="users"></i> Grupos de Estudo</a>
+    <a href="calendario.html" class="ativo"><i data-lucide="calendar"></i> Calendário</a>
+
+    <div class="topo-acoes">
+      <div class="busca-topo">
+        <i data-lucide="search"></i>
+        <input type="search" id="PesquisarTopo" placeholder="Buscar" autocomplete="off">
+      </div>
+
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar modo escuro">
+        <i data-lucide="moon"></i>
+      </button>
+
+      <div class="topo-direita">
+        <a href="login.html" class="btn-usuario" aria-label="Entrar"><i data-lucide="circle-user"></i>Minha Conta</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero-calendario">
+    <div class="hero-calendario-conteudo">
+      <a href="inicio.html" class="voltar-calendario"><i data-lucide="arrow-left"></i> Voltar ao início</a>
+      <span class="selo-campus-ano">CÂMPUS BRAGANÇA PAULISTA · 2026</span>
+      <h1>Calendário acadêmico 2026</h1>
+      <p>Cursos técnicos, concomitantes, superiores e de pós-graduação.</p>
+    </div>
+  </section>
+
+  <div class="container-calendario">
+    <section class="resumo-dias-grid" aria-label="Resumo de dias letivos">
+      <div class="card-resumo">
+        <strong>104</strong>
+        <span>dias letivos · 1º semestre</span>
+      </div>
+      <div class="card-resumo">
+        <strong>102</strong>
+        <span>dias letivos · 2º semestre</span>
+      </div>
+      <div class="card-resumo destaque-verde">
+        <strong>206</strong>
+        <span>dias letivos · total anual</span>
+      </div>
+    </section>
+
+    <div class="aviso-portaria">
+      Fonte: Portaria nº 132/2026 – DRG-BRA/IFSP. Totais conforme o quadro-resumo; a lista apresenta compromissos destacados no documento.
+    </div>
+
+    <section class="agenda-secao">
+      <div class="cabecalho-meses">
+        <div>
+          <span class="subtitulo-agenda">AGENDA DO CAMPUS</span>
+          <h2>Compromissos por mês</h2>
+        </div>
+        <div class="setas-mes">
+          <button type="button" id="btn-mes-anterior" aria-label="Mês anterior"><i data-lucide="chevron-left"></i></button>
+          <button type="button" id="btn-mes-proximo" aria-label="Próximo mês"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="barra-meses" id="meses-barra" role="tablist" aria-label="Meses do ano">
+        <button type="button" class="mes-btn ativo" data-mes="0">Janeiro</button>
+        <button type="button" class="mes-btn" data-mes="1">Fevereiro</button>
+        <button type="button" class="mes-btn" data-mes="2">Março</button>
+        <button type="button" class="mes-btn" data-mes="3">Abril</button>
+        <button type="button" class="mes-btn" data-mes="4">Maio</button>
+        <button type="button" class="mes-btn" data-mes="5">Junho</button>
+        <button type="button" class="mes-btn" data-mes="6">Julho</button>
+        <button type="button" class="mes-btn" data-mes="7">Agosto</button>
+        <button type="button" class="mes-btn" data-mes="8">Setembro</button>
+        <button type="button" class="mes-btn" data-mes="9">Outubro</button>
+        <button type="button" class="mes-btn" data-mes="10">Novembro</button>
+        <button type="button" class="mes-btn" data-mes="11">Dezembro</button>
+      </div>
+
+      <div class="legenda-categorias">
+        <h3>Legenda de categorias</h3>
+        <div class="itens-legenda">
+          <span class="item-legenda cat-feriado"><i class="ponto-cor"></i> Feriados e recessos</span>
+          <span class="item-legenda cat-ferias"><i class="ponto-cor"></i> Férias docentes e discentes</span>
+          <span class="item-legenda cat-letivo"><i class="ponto-cor"></i> Dias letivos</span>
+          <span class="item-legenda cat-prazo"><i class="ponto-cor"></i> Prazos acadêmicos</span>
+          <span class="item-legenda cat-evento"><i class="ponto-cor"></i> Outros eventos</span>
+        </div>
+      </div>
+
+      <div class="filtros-categoria" id="filtros-cat">
+        <button type="button" class="filtro-cat-btn ativo" data-cat="todas">Todas</button>
+        <button type="button" class="filtro-cat-btn" data-cat="feriado">Feriados e recessos</button>
+        <button type="button" class="filtro-cat-btn" data-cat="ferias">Férias docentes e discentes</button>
+        <button type="button" class="filtro-cat-btn" data-cat="letivo">Dias letivos</button>
+        <button type="button" class="filtro-cat-btn" data-cat="prazo">Prazos acadêmicos</button>
+        <button type="button" class="filtro-cat-btn" data-cat="evento">Outros eventos</button>
+      </div>
+
+      <h3 class="titulo-mes-selecionado" id="titulo-mes-atual">Janeiro 2026 · 0 dias letivos</h3>
+
+      <div class="grade-compromissos" id="grade-compromissos"></div>
+      <p class="sem-compromissos" id="sem-compromissos" hidden>Nenhum compromisso encontrado para esse filtro neste mês.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    <p>&copy; IFSP Campus Bragança Paulista 2026</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/calendario.js"></script>
+
+</body>
+</html>
