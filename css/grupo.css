@@ -98,6 +98,44 @@
   color: #666;
   line-height: 1.5;
 }
+
+.meu-grupo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: rgba(0, 90, 43, 0.06);
+  border: 1px solid rgba(0, 64, 31, 0.14);
+}
+
+.meu-grupo-nome {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.btn-remover-grupo {
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: inherit;
+}
+
+.btn-remover-grupo:hover {
+  opacity: 0.8;
+}
+
+body.modo-escuro .meu-grupo-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #263d2f;
+}
+
 .conteudo-duas-colunas1 {
   display: flex;
   justify-content: space-between;
@@ -209,6 +247,8 @@
   font-weight: 600;
   font-size: 0.9rem;
   padding: 10px 20px;
+  border: none;
+  cursor: pointer;
   border-radius: 8px;
   text-decoration: none;
   transition: background-color 0.2s ease, transform 0.1s ease;
@@ -217,6 +257,11 @@
 .btn-participar:hover {
   background-color: #c4dc25;
   transform: translateY(-1px);
+}
+
+.btn-participar.participando {
+  background-color: #1b5e20;
+  color: #ffffff;
 }
 /*organizao das classes de grupos dos campos */
 /*tive que colocar aqui também porque utilizei a mesma classe na pagina principal */
@@ -455,6 +500,97 @@
   margin: 0;
 }
 
+/*cards de grupos e meus grupos no modo escuro*/
+body.modo-escuro .grupo-card,
+body.modo-escuro .card-meus-grupos {
+  background-color: #383F3D;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .titulo-aviso1,
+body.modo-escuro .card-meus-grupos h2 {
+  color: #80CD98;
+}
+
+body.modo-escuro .grupo-icone {
+  background-color: #26312d;
+  color: #80CD98;
+}
+
+body.modo-escuro .grupo-selo {
+  background-color: #26382e;
+  color: #a8e6b8;
+}
+
+body.modo-escuro .grupo-membros,
+body.modo-escuro .card-meus-grupos .sem-grupos {
+  color: #C7D4CC;
+}
+
+body.modo-escuro .subtitulo-topo,
+body.modo-escuro .subtitulo-verde,
+body.modo-escuro .grupo-campo label,
+body.modo-escuro .campo-grupo label {
+  color: #9be15d;
+}
+
+body.modo-escuro .forum-titulos h2,
+body.modo-escuro .card-detalhe h2 {
+  color: #F1F3F1;
+}
+
+body.modo-escuro .forum-titulos p {
+  color: #B9C9BE;
+}
+
+/*cards de tópicos e formulários*/
+body.modo-escuro .topico-card,
+body.modo-escuro .card-formulario,
+body.modo-escuro .card-detalhe {
+  background-color: #383F3D;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .topico-card h3,
+body.modo-escuro .card-formulario h3,
+body.modo-escuro .card-detalhe h3 {
+  color: #80CD98;
+}
+
+body.modo-escuro .topico-card:hover {
+  border-color: #80CD98;
+}
+
+body.modo-escuro .topico-meta {
+  color: #B9C9BE;
+}
+
+body.modo-escuro .topico-corpo {
+  color: #DCE8DF;
+}
+
+/*respostas do fórum*/
+body.modo-escuro .resposta-item {
+  background-color: #414B46;
+  color: #E0E9E2;
+}
+
+body.modo-escuro .resposta-autor {
+  color: #80CD98;
+}
+
+body.modo-escuro .divisor-forum {
+  border-top-color: #505B55;
+}
+
+/*ajuste de textos e ícones*/
+body.modo-escuro .grupo-icone svg,
+body.modo-escuro .grupo-membros svg {
+  color: #80CD98;
+}
+
 /*responsividade para celulares e tablets*/
 @media (max-width: 900px) {
 
@@ -473,6 +609,8 @@
   }
 
 }
+
+
 
 @media (max-width: 768px) {
 
