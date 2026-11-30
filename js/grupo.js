@@ -1,7 +1,5 @@
 lucide.createIcons();
 
-lucide.createIcons();
-
 const topicos = [
   {
     id: 1,
@@ -142,7 +140,7 @@ formNovoTopico.addEventListener("submit", (e) => {
   formNovoTopico.classList.add("oculto");
   renderizarLista();
 
-  alert(`Novo tópico enviado com sucesso!`); //acrescentei uma mensagem de alerta para aparecer quando clicar no botão de publicar   topico
+  alert(`Novo tópico enviado com sucesso!`); //acrescentei uma mensagem de alerta para aparecer quando clicar no botão de publicar topico
 });
 
 //enviar nova resposta dentro do tópico aberto
@@ -164,3 +162,130 @@ document.querySelector("#form-nova-resposta").addEventListener("submit", (e) => 
 
 //inicializa a página
 renderizarLista();
+
+// --- FILTRO DE GRUPOS ATIVOS ---
+const campoBuscarGrupos = document.querySelector("#buscarGrupos");
+const selectCursoGrupo = document.querySelector("#inOpcoes");
+const campoBuscaTopoGrupo = document.querySelector("#PesquisarTopo");
+const cardsGrupos = document.querySelectorAll(".grupo-card");
+const msgSemResultadoGrupos = document.querySelector("#sem-resultado-pagina");
+
+function normalizarGrupo(texto) {
+  return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+}
+
+function filtrarGrupos() {
+  if (cardsGrupos.length === 0) return;
+
+  const textoBusca = normalizarGrupo(campoBuscarGrupos?.value || campoBuscaTopoGrupo?.value || "");
+  const cursoSelecionado = selectCursoGrupo ? selectCursoGrupo.value : "";
+  let visiveis = 0;
+
+  cardsGrupos.forEach((card) => {
+    const seloGrupo = normalizarGrupo(card.querySelector(".grupo-selo")?.textContent || "");
+    const textoCard = normalizarGrupo(card.textContent);
+
+    const passaTexto = textoCard.includes(textoBusca);
+
+    let passaCurso = true;
+    if (cursoSelecionado === "ads") {
+      passaCurso = seloGrupo.includes("analise e desenvolvimento de sistemas");
+    } else if (cursoSelecionado === "eng") {
+      passaCurso = seloGrupo.includes("engenharia");
+    } else if (cursoSelecionado === "mat") {
+      passaCurso = seloGrupo.includes("matematica");
+    }
+
+    const mostrar = passaTexto && passaCurso;
+    card.style.display = mostrar ? "" : "none";
+    if (mostrar) visiveis++;
+  });
+
+  if (msgSemResultadoGrupos) {
+    msgSemResultadoGrupos.hidden = visiveis > 0;
+  }
+}
+
+campoBuscarGrupos?.addEventListener("input", () => {
+  if (campoBuscaTopoGrupo) campoBuscaTopoGrupo.value = campoBuscarGrupos.value;
+  filtrarGrupos();
+});
+
+selectCursoGrupo?.addEventListener("change", filtrarGrupos);
+
+campoBuscaTopoGrupo?.addEventListener("input", () => {
+  if (campoBuscarGrupos) campoBuscarGrupos.value = campoBuscaTopoGrupo.value;
+  filtrarGrupos();
+});
+
+// --- meus grupos (PARTICIPAR E REMOVER) ---
+const listaMeusGruposEl = document.querySelector("#lista-meus-grupos");
+const msgSemGrupos = document.querySelector(".sem-grupos");
+const CHAVE_MEUS_GRUPOS = "meusGruposComunIF";
+
+let meusGrupos = JSON.parse(localStorage.getItem(CHAVE_MEUS_GRUPOS) || "[]");
+
+function salvarMeusGrupos() {
+  localStorage.setItem(CHAVE_MEUS_GRUPOS, JSON.stringify(meusGrupos));
+}
+
+function alternarGrupo(nomeGrupo) {
+  const indice = meusGrupos.indexOf(nomeGrupo);
+  if (indice >= 0) {
+    meusGrupos.splice(indice, 1);
+  } else {
+    meusGrupos.push(nomeGrupo);
+  }
+  salvarMeusGrupos();
+  renderizarMeusGrupos();
+}
+
+function renderizarMeusGrupos() {
+  if (!listaMeusGruposEl) return;
+
+  listaMeusGruposEl.innerHTML = "";
+
+  if (msgSemGrupos) {
+    msgSemGrupos.hidden = meusGrupos.length > 0;
+  }
+
+  meusGrupos.forEach((nomeGrupo) => {
+    const item = document.createElement("div");
+    item.className = "meu-grupo-item";
+
+    const span = document.createElement("span");
+    span.className = "meu-grupo-nome";
+    span.textContent = nomeGrupo;
+
+    const btnRemover = document.createElement("button");
+    btnRemover.type = "button";
+    btnRemover.className = "btn-remover-grupo";
+    btnRemover.textContent = "Remover";
+    btnRemover.addEventListener("click", () => alternarGrupo(nomeGrupo));
+
+    item.appendChild(span);
+    item.appendChild(btnRemover);
+    listaMeusGruposEl.appendChild(item);
+  });
+
+  // Atualiza o estado visual dos botões "Participar" nos cards
+  cardsGrupos.forEach((card) => {
+    const nome = card.querySelector(".titulo-aviso1")?.textContent.trim();
+    const btn = card.querySelector(".btn-participar");
+    if (!nome || !btn) return;
+
+    const jaParticipa = meusGrupos.includes(nome);
+    btn.classList.toggle("participando", jaParticipa);
+    btn.textContent = jaParticipa ? "Participando" : "Participar";
+  });
+}
+
+cardsGrupos.forEach((card) => {
+  const nome = card.querySelector(".titulo-aviso1")?.textContent.trim();
+  const btn = card.querySelector(".btn-participar");
+  if (!nome || !btn) return;
+
+  btn.addEventListener("click", () => alternarGrupo(nome));
+});
+
+renderizarMeusGrupos();
