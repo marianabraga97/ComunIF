@@ -20,11 +20,24 @@
   </a>
 
   <nav class="menu">
-    <a href="index.html" class="ativo"><i data-lucide="house"></i> Início</a>
-    <a href="#avisos"><i data-lucide="megaphone"></i> Avisos</a>
+    <a href="inicio.html" class="ativo"><i data-lucide="house"></i> Início</a>
+    <a href="inicio.html#avisos"><i data-lucide="megaphone"></i> Avisos</a>
     <a href="grupos.html"><i data-lucide="users"></i> Grupos de Estudo</a>
-    <div class="topo-direita">
-      <a href="login.html" class="btn-usuario" aria-label="Entrar"><i data-lucide="circle-user"></i>Minha Conta</a>
+    <a href="calendario.html"><i data-lucide="calendar"></i> Calendário</a>
+
+    <div class="topo-acoes">
+      <div class="busca-topo">
+        <i data-lucide="search"></i>
+        <input type="search" id="PesquisarTopo" placeholder="Buscar" autocomplete="off">
+      </div>
+
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar modo escuro">
+        <i data-lucide="moon"></i>
+      </button>
+
+      <a href="index.html" class="btn-usuario" aria-label="Entrar">
+        <i data-lucide="circle-user"></i>Minha Conta
+      </a>
     </div>
   </nav>
 </header>
@@ -71,17 +84,17 @@
 
           <div class="grupo-campo">
             <label for="Pesquisar">Pesquisar...</label>
-            <input type="text" id="Pesquisar" placeholder="Buscar">
+            <input type="search" id="Pesquisar" placeholder="Buscar" autocomplete="off">
           </div>
 
+          <p id="sem-resultado" class="sem-resultado" hidden>Nenhum aviso encontrado para essa pesquisa.</p>
+          
           <div class="aviso-card">
             <span class="selo2"><i data-lucide="info"></i> AVISOS GERAIS</span>
             <h3 class="titulo-aviso">INEP e ENADE - Questionário dos Ingressantes</h3>
             <p class="descricao-aviso">Ingressantes de ADS: não se esqueçam do Questionário do Estudante!
               O INEP solicita que os alunos ingressantes de 2026 preencham um questionário para conhecer melhor o perfil dos estudantes do ensino superior. O preenchimento é obrigatório e deve ser realizado até <strong>18/12/2026</strong>. É necessário ter uma conta gov.br para acessar.</p>
-            <br>
           </div>
-          <br>
           <div class="aviso-card">
             <span class="selo2"><i data-lucide="info"></i> EVENTOS</span>
 
@@ -92,7 +105,6 @@
             <!-- <a href="#" target="_blank" class="btn-aviso">Saiba mais</a> -->
 
           </div>
-          <br>
           <div class="aviso-card">
             <span class="selo2"><i data-lucide="info"></i>OPORTUNIDADES</span>
 
@@ -110,7 +122,7 @@
       <section class="card-grupos">
         <h2><i data-lucide="users"></i> Grupos de estudos</h2>
           <p>Encontre colegas para aprender em conjunto.</p>
-          <a href="grupos.html" class="btn-grupos">Explorar grupos</a>
+          <a href="grupo.html" class="btn-grupos">Explorar grupos</a>
       </section>
 
       <form class="formulario">
