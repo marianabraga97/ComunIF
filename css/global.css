@@ -6,6 +6,15 @@
   --verde: #005a2b;
   --lima: #c9ea52;
   --fundo: #f5f8f4;
+
+  /*cores do modo escuro*/
+  --fundo-escuro: #25282A;
+  --superficie-escura: #303638;
+  --card-escuro: #383F3D;
+  --texto-escuro: #F1F3F1;
+  --texto-secundario-escuro: #C3CCC6;
+  --verde-destaque-escuro: #80CD98;
+  --lima-escuro: #C9EA86;
 }
 
 /*base*/
@@ -61,6 +70,7 @@ body {
 /*menu de navegação*/
 .menu {
   display: flex;
+  align-items: center;
   gap: 32px;
 }
 
@@ -105,6 +115,136 @@ body {
   color: var(--verde-escuro);
 }
 
+/*barra de pesquisa e botão de modo escuro no topo*/
+.topo-acoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.busca-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 90, 43, 0.06);
+  border: 1px solid rgba(0, 64, 31, 0.18);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.busca-topo svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+.busca-topo input {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  width: 170px;
+  font-family: inherit;
+}
+
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 64, 31, 0.18);
+  background: rgba(0, 90, 43, 0.06);
+  color: inherit;
+  cursor: pointer;
+}
+
+.btn-tema:hover {
+  filter: brightness(0.96);
+}
+
+/*modo escuro global*/
+body.modo-escuro {
+  --verde-escuro: #80CD98;
+  --verde: #80CD98;
+  --lima: #C9EA86;
+  --fundo: #25282A;
+
+  background-color: var(--fundo);
+  color: #F1F3F1;
+}
+
+body.modo-escuro .topo {
+  background: #303638;
+  color: #F1F3F1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+body.modo-escuro .marca strong {
+  color: #80CD98;
+}
+
+body.modo-escuro .marca span,
+body.modo-escuro .menu a {
+  color: #D0DDD4;
+}
+
+body.modo-escuro .menu a:hover,
+body.modo-escuro .menu a.ativo,
+body.modo-escuro .btn-usuario {
+  color: #C9EA86;
+}
+
+body.modo-escuro .btn-usuario:hover {
+  color: #FFFFFF;
+}
+
+body.modo-escuro .busca-topo,
+body.modo-escuro .btn-tema {
+  background: #3A4240;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .busca-topo input {
+  color: #F1F3F1;
+}
+
+body.modo-escuro .busca-topo input::placeholder {
+  color: #B9C9BE;
+}
+
+/*cores gerais dos elementos no modo escuro*/
+body.modo-escuro .titulo-principal,
+body.modo-escuro .titulo-principal1 {
+  color: #F1F3F1;
+}
+
+body.modo-escuro .formulario,
+body.modo-escuro .card-formulario,
+body.modo-escuro .card-detalhe {
+  background-color: #343B39;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .grupo-campo input,
+body.modo-escuro .grupo-campo select,
+body.modo-escuro .grupo-campo textarea,
+body.modo-escuro .campo-grupo input,
+body.modo-escuro .campo-grupo textarea {
+  background-color: #292F2D;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro input::placeholder,
+body.modo-escuro textarea::placeholder {
+  color: #B9C9BE;
+}
+
 /*rodape das páginas*/
 .footer-bottom {
   border-top: 1px solid #333333;
@@ -116,5 +256,65 @@ body {
   align-items: center;
   flex-direction: column;
   background-color: #00401f;
+}
 
+body.modo-escuro .footer-bottom {
+  background-color: #202426;
+  border-top-color: #414846;
+  color: #D6E5DA;
+}
+
+/*transição suave entre os temas*/
+body,
+.topo,
+.footer-bottom {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.topo {
+  position: relative;
+}
+
+/* O botão hambúrguer fica escondido no computador */
+.btn-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .btn-menu {
+    display: flex;
+  }
+
+   .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 6%;
+    background: inherit;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+  }
+
+  .menu.aberto {
+    display: flex;
+  }
+
+  .topo-acoes {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 }
