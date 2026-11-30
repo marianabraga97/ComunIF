@@ -1,0 +1,373 @@
+/* ===== HERO ===== */
+.hero-calendario {
+  background-color: var(--verde-escuro, #00401f);
+  color: #ffffff;
+  padding: 36px 6%;
+}
+
+.hero-calendario-conteudo {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.voltar-calendario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lima, #c9ea52);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  width: fit-content;
+}
+
+.voltar-calendario:hover {
+  text-decoration: underline;
+}
+
+.selo-campus-ano {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: var(--lima, #c9ea52);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.hero-calendario h1 {
+  font-size: 2.5rem;
+  margin: 0 0 10px;
+  color: #ffffff;
+}
+
+.hero-calendario p {
+  margin: 0;
+  font-size: 1rem;
+  color: #d9e8dc;
+}
+
+/* ===== CONTEÚDO ===== */
+.container-calendario {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 28px 6% 56px;
+}
+
+/* Cartões de resumo (104 / 102 / 206) */
+.resumo-dias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.card-resumo {
+  background-color: #ffffff;
+  border: 1px solid #dfe8dd;
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+
+.card-resumo.destaque-verde {
+  background-color: #e9f4e6;
+  border-color: #cfe3ca;
+}
+
+.card-resumo strong {
+  display: block;
+  font-size: 1.75rem;
+  color: #0b4619;
+  margin-bottom: 4px;
+}
+
+.card-resumo span {
+  font-size: 0.92rem;
+  color: #4f6153;
+}
+
+/* Aviso da portaria */
+.aviso-portaria {
+  background-color: #eef6ec;
+  border: 1px solid #d4e6d0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 0.92rem;
+  color: #354a39;
+  margin-bottom: 32px;
+}
+
+/* ===== AGENDA ===== */
+.cabecalho-meses {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.subtitulo-agenda {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #2e7d32;
+  margin-bottom: 4px;
+}
+
+.cabecalho-meses h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  color: #0b4619;
+}
+
+.setas-mes {
+  display: flex;
+  gap: 8px;
+}
+
+.setas-mes button {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid #d7e2d5;
+  background-color: #ffffff;
+  color: #334737;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.setas-mes button:hover {
+  background-color: #eef5ec;
+}
+
+/* Botões dos meses */
+.barra-meses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.mes-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #d5e0d3;
+  background-color: #ffffff;
+  color: #26382a;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mes-btn:hover {
+  border-color: #0b4619;
+}
+
+.mes-btn.ativo {
+  background-color: #0b4619;
+  border-color: #0b4619;
+  color: #ffffff;
+}
+
+/* Legenda de categorias */
+.legenda-categorias {
+  background-color: #ffffff;
+  border: 1px solid #dfe8dd;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.legenda-categorias h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: #102a16;
+}
+
+.itens-legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+}
+
+.item-legenda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.ponto-cor {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: currentColor;
+}
+
+/* Cores por categoria */
+.cat-feriado { color: #9e2a2b; }
+.cat-ferias  { color: #1565c0; }
+.cat-letivo  { color: #1b5e20; }
+.cat-prazo   { color: #8d5b12; }
+.cat-evento  { color: #4e6f12; }
+
+/* Filtros por categoria */
+.filtros-categoria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.filtro-cat-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #d5e0d3;
+  background-color: #ffffff;
+  color: #233628;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-cat-btn:hover {
+  border-color: #0b4619;
+}
+
+.filtro-cat-btn.ativo {
+  background-color: #0b4619;
+  border-color: #0b4619;
+  color: #ffffff;
+}
+
+/* Título do mês e cartões de compromissos */
+.titulo-mes-selecionado {
+  margin: 0 0 16px;
+  font-size: 1.35rem;
+  color: #0b4619;
+}
+
+.grade-compromissos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.card-compromisso {
+  background-color: #ffffff;
+  border: 1px solid #dfe8dd;
+  border-radius: 14px;
+  padding: 22px 24px;
+}
+
+.compromisso-meta {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.compromisso-titulo {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #102314;
+  line-height: 1.35;
+}
+
+.sem-compromissos {
+  margin-top: 12px;
+  color: #556659;
+  font-size: 0.95rem;
+}
+
+/* ===== MODO ESCURO ===== */
+body.modo-escuro .hero-calendario {
+  background-color: #091c10;
+}
+
+body.modo-escuro .card-resumo,
+body.modo-escuro .legenda-categorias,
+body.modo-escuro .card-compromisso,
+body.modo-escuro .mes-btn,
+body.modo-escuro .filtro-cat-btn,
+body.modo-escuro .setas-mes button {
+  background-color: #121f17;
+  border-color: #263d2f;
+  color: #e6efe9;
+}
+
+body.modo-escuro .card-resumo.destaque-verde,
+body.modo-escuro .aviso-portaria {
+  background-color: #16291d;
+  border-color: #2b4736;
+  color: #d6e6dc;
+}
+
+body.modo-escuro .card-resumo strong,
+body.modo-escuro .cabecalho-meses h2,
+body.modo-escuro .titulo-mes-selecionado,
+body.modo-escuro .legenda-categorias h3,
+body.modo-escuro .compromisso-titulo {
+  color: #e6efe9;
+}
+
+body.modo-escuro .card-resumo span,
+body.modo-escuro .sem-compromissos {
+  color: #b7c7bd;
+}
+
+body.modo-escuro .mes-btn.ativo,
+body.modo-escuro .filtro-cat-btn.ativo {
+  background-color: #245c36;
+  border-color: #5ec47e;
+  color: #ffffff;
+}
+
+body.modo-escuro .cat-feriado { color: #ff8a80; }
+body.modo-escuro .cat-ferias  { color: #82b1ff; }
+body.modo-escuro .cat-letivo  { color: #80e27e; }
+body.modo-escuro .cat-prazo   { color: #ffd180; }
+body.modo-escuro .cat-evento  { color: #ccff90; }
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 900px) {
+  .resumo-dias-grid,
+  .grade-compromissos {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-calendario h1 {
+    font-size: 1.8rem;
+  }
+
+  .cabecalho-meses {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Os meses passam a rolar na horizontal em vez de quebrar em várias linhas */
+  .barra-meses {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .mes-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}
