@@ -253,7 +253,12 @@
   display:flex;
   flex-direction: column;
   margin-bottom: 18px;
+  width: 100%;
+}
+
+.formulario .grupo-campo{
   width: 300px;
+  max-width: 100%;
 }
 
 .grupo-campo label{
@@ -344,6 +349,7 @@
   border-left: 6px solid var(--verde-escuro); /*borda verde do lado esquerdo do aviso importante*/
   border-radius: 16px;
   padding: 24px 20px;
+  margin-bottom: 16px;
 }
 
 
@@ -424,6 +430,197 @@
 
 .btn-aviso:active{
   transform: scale(0.98);
+}
+
+/*mensagem quando a pesquisa não encontra nenhum aviso*/
+.sem-resultado{
+  font-size: 15px;
+  color: #555;
+  margin: 0 0 16px;
+}
+
+/*banner principal MODO ESCURO*/
+body.modo-escuro .hero {
+  background-color: #343C3A;
+}
+
+/*texto principal do banner*/
+body.modo-escuro .hero-texto h1 {
+  color: #A5DDB3;
+}
+
+body.modo-escuro .hero-texto p {
+  color: #E0E9E2;
+}
+
+/*selo do banner*/
+body.modo-escuro .selo {
+  background-color: #DDEEDB;
+  color: #315D40;
+}
+
+/*botão explorar avisos*/
+body.modo-escuro .btn-principal {
+  background-color: #C9EA86;
+  color: #25452F;
+}
+
+body.modo-escuro .btn-principal:hover {
+  background-color: #B7DC72;
+  color: #1E3927;
+}
+
+/*parte visual do banner*/
+body.modo-escuro .hero-visual {
+  background-color: #70C58B;
+}
+
+body.modo-escuro .visual-titulo {
+  color: #E9F5E9;
+}
+
+body.modo-escuro .visual-rodape {
+  color: #F0F6A8;
+}
+
+/*cards ilustrativos do banner*/
+body.modo-escuro .mini-card {
+  background-color: #F7FAF5;
+}
+
+body.modo-escuro .mini-icone {
+  background-color: #E1EED9;
+  color: #70C58B;
+}
+
+body.modo-escuro .barra.forte {
+  background-color: #47765A;
+}
+
+body.modo-escuro .barra.fraca {
+  background-color: #D2E2D5;
+}
+
+/*área de conteúdo*/
+body.modo-escuro .conteudo-duas-colunas {
+  background-color: #25282A;
+}
+
+/*títulos das seções*/
+body.modo-escuro .subtitulo-topo {
+  color: #80CD98;
+}
+
+body.modo-escuro .titulo-principal1 {
+  color: #F1F3F1;
+}
+
+/*filtros de avisos*/
+body.modo-escuro .filtro-btn {
+  background-color: #383F3D;
+  color: #E0E9E2;
+  border-color: #505B55;
+}
+
+body.modo-escuro .filtro-btn:hover,
+body.modo-escuro .filtro-btn.ativo {
+  background-color: #52775B;
+  color: #FFFFFF;
+  border-color: #80CD98;
+}
+
+/*campo de pesquisa*/
+body.modo-escuro .grupo-campo label {
+  color: #DCE8DF;
+}
+
+body.modo-escuro .grupo-campo input,
+body.modo-escuro .grupo-campo select,
+body.modo-escuro .grupo-campo textarea {
+  background-color: #292F2D;
+  border: 1px solid #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .grupo-campo input::placeholder,
+body.modo-escuro .grupo-campo textarea::placeholder {
+  color: #B9C9BE;
+}
+
+/*cards de avisos*/
+body.modo-escuro .aviso-card {
+  background-color: #383F3D;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .selo2 {
+  background-color: #405C48;
+  color: #C9EA86;
+}
+
+body.modo-escuro .titulo-aviso {
+  color: #EAF2EC;
+}
+
+body.modo-escuro .descricao-aviso {
+  color: #C5D2C9;
+}
+
+/*botão saiba mais*/
+body.modo-escuro .btn-aviso {
+  background-color: #C9EA86;
+  color: #25452F;
+}
+
+/*card de grupos de estudo*/
+body.modo-escuro .card-grupos {
+  background-color: #383F3D;
+  border-color: #505B55;
+  color: #F1F3F1;
+}
+
+body.modo-escuro .card-grupos h2 {
+  color: #80CD98;
+}
+
+body.modo-escuro .card-grupos p {
+  color: #C5D2C9;
+}
+
+body.modo-escuro .btn-grupos {
+  background-color: #C9EA86;
+  color: #25452F;
+}
+
+/*formulário de avaliação*/
+body.modo-escuro .formulario {
+  background-color: #343B39;
+  color: #F1F3F1;
+  border-color: #505B55;
+}
+
+body.modo-escuro .formulario h2 {
+  color: #EAF2EC;
+}
+
+body.modo-escuro .formulario .descricao {
+  color: #C5D2C9;
+}
+
+/*botão de enviar avaliação*/
+body.modo-escuro .botao-enviar {
+  background-color: #80CD98;
+  color: #203B2A;
+}
+
+body.modo-escuro .botao-enviar:hover {
+  background-color: #69B982;
+}
+
+/*mensagem de pesquisa sem resultados*/
+body.modo-escuro .sem-resultado {
+  color: #C5D2C9;
 }
 
 /*responsividade para celulares e tablets*/
