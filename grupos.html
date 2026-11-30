@@ -24,9 +24,21 @@
     <a href="index.html"><i data-lucide="house"></i> Início</a>
     <a href="index.html#avisos"><i data-lucide="megaphone"></i> Avisos</a>
     <a href="grupos.html" class="ativo"><i data-lucide="users"></i> Grupos de Estudo</a>
+    <a href="calendario.html"><i data-lucide="calendar"></i> Calendário</a>
 
-    <div class="topo-direita">
-      <a href="login.html" class="btn-usuario" aria-label="Entrar"><i data-lucide="circle-user"></i>Login</a>
+    <div class="topo-acoes">
+      <div class="busca-topo">
+        <i data-lucide="search"></i>
+        <input type="search" id="Pesquisar" placeholder="Buscar..." autocomplete="off">
+      </div>
+
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar modo escuro">
+        <i data-lucide="moon"></i>
+      </button>
+
+      <div class="topo-direita">
+        <a href="login.html" class="btn-usuario" aria-label="Entrar"><i data-lucide="circle-user"></i>Minha Conta</a>
+      </div>
     </div>
   </nav>
 </header>
@@ -52,7 +64,7 @@
         
         <div class="filtro-busca-grid">
           <div class="grupo-campo">
-            <label for="buscarGrupos">Buscar grupos...</label>
+            <label for="buscarGrupos">Buscar grupos</label>
             <input type="text" id="buscarGrupos" placeholder="Digite o nome do grupo">
           </div>
           <div class="grupo-campo">
@@ -65,6 +77,8 @@
             </select>
           </div>
         </div>
+
+        <p id="sem-resultado-pagina" class="sem-resultado" hidden>Nenhum grupo encontrado para essa pesquisa.</p>
 
         <div class="grupo-card">
           <div class="grupo-topo-card">
@@ -126,6 +140,7 @@
         <div class="card-meus-grupos">
           <h2><i data-lucide="bookmark"></i>Meus Grupos</h2>
           <p class="sem-grupos">Ops! Ainda não entrou em nenhum grupo.</p>
+          <div id="lista-meus-grupos"></div>
         </div>
       </aside>
   </div>
@@ -205,6 +220,7 @@
 </footer>
 
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="js/main.js"></script>
 <script src="js/grupo.js"></script>
 
 </body>
