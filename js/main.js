@@ -136,3 +136,5 @@ if (termoInicial) {
     if (campoPesquisaTopo) campoPesquisaTopo.value = termoInicial;
     aplicarFiltros();
 }
+
+localStorage.setItem("comunif.usuario.email", emailDigitado);
