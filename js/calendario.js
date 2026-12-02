@@ -32,9 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
     { mes: 9, data: "12 OUT", tipo: "feriado", rotulo: "FERIADO", titulo: "Nossa Senhora Aparecida" },
     { mes: 10, data: "02 NOV", tipo: "feriado", rotulo: "FERIADO", titulo: "Finados" },
     { mes: 10, data: "15 NOV", tipo: "feriado", rotulo: "FERIADO", titulo: "Proclamação da República" },
-    { mes: 10, data: "16–19 NOV", tipo: "evento", rotulo: "EVENTO", titulo: "EXPOADS – Feira de Extensão no IFSP-BRA" },
+    { id: "expoads", mes: 10, data: "16–19 NOV", tipo: "evento", rotulo: "EVENTO", titulo: "EXPOADS – Feira de Extensão no IFSP-BRA" },
     { mes: 10, data: "20 NOV", tipo: "feriado", rotulo: "FERIADO", titulo: "Dia Nacional de Zumbi e da Consciência Negra" },
-    { mes: 11, data: "18 DEZ", tipo: "prazo", rotulo: "PRAZO", titulo: "Prazo para preenchimento do Questionário do Estudante (ENADE)" },
+    { id: "enade-quest", mes: 11, data: "18 DEZ", tipo: "prazo", rotulo: "PRAZO", titulo: "Prazo para preenchimento do Questionário do Estudante (ENADE)" },
     { mes: 11, data: "25 DEZ", tipo: "feriado", rotulo: "FERIADO", titulo: "Natal" }
   ];
 
@@ -45,11 +45,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const tituloMesEl = document.querySelector("#titulo-mes-atual");
   const gradeCompromissosEl = document.querySelector("#grade-compromissos");
   const semCompromissosEl = document.querySelector("#sem-compromissos");
-  const botoesCategoria = document.querySelectorAll(".cat-btn");
+  const botoesCategoria = document.querySelectorAll(".filtro-cat-btn, .cat-btn");
   const campoBuscaCalendario = document.querySelector("#PesquisarTopo");
 
   function normalizarCal(texto) {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  }
+
+  function paraAgenda(item) {
+    if (typeof Agenda === "undefined" || item.tipo === "feriado") return null;
+    const m = item.data.match(/(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?/);
+    if (!m) return null;
+    const mm = String(item.mes + 1).padStart(2, "0");
+    const cat = item.tipo === "prazo" ? "prazo" : item.tipo === "evento" ? "evento" : "academico";
+    const id = item.id || "cal-" + normalizarCal(`${item.mes}-${item.data}-${item.titulo}`).replace(/[^a-z0-9]+/g, "-").slice(0, 60);
+    return {
+      id,
+      cat,
+      title: item.titulo,
+      start: `2026-${mm}-${m[1].padStart(2, "0")}`,
+      end: m[2] ? `2026-${mm}-${m[2].padStart(2, "0")}` : null
+    };
   }
 
   function atualizarBotoesMes() {
@@ -86,6 +102,23 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="compromisso-meta cat-${item.tipo}">${item.data} · ${item.rotulo}</span>
         <h4 class="compromisso-titulo">${item.titulo}</h4>
       `;
+      const ev = paraAgenda(item);
+      if (ev) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-salvar-agenda";
+        const atualizar = () => {
+          const salvo = Agenda.salvo(ev.id);
+          b.textContent = salvo ? "★ Salvo na agenda" : "☆ Salvar na agenda";
+          b.setAttribute("aria-pressed", salvo);
+        };
+        atualizar();
+        b.addEventListener("click", () => {
+          Agenda.alternar(ev);
+          atualizar();
+        });
+        card.appendChild(b);
+      }
       gradeCompromissosEl.appendChild(card);
     });
 
