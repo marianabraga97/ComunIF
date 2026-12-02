@@ -6,6 +6,7 @@
   <title>ComunIF · Campus Bragança Paulista</title>
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/salvar-agenda.css">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="img/ifsp.favicon.png">
 </head>
@@ -28,6 +29,7 @@
     <a href="inicio.html#avisos"><i data-lucide="megaphone"></i> Avisos</a>
     <a href="grupos.html"><i data-lucide="users"></i> Grupos de Estudo</a>
     <a href="calendario.html"><i data-lucide="calendar"></i> Calendário</a>
+    <a href="agenda.html"><i data-lucide="calendar-check"></i> Minha agenda</a>
 
     <div class="topo-acoes">
       <div class="busca-topo">
@@ -39,9 +41,8 @@
         <i data-lucide="moon"></i>
       </button>
 
-      <a href="index.html" class="btn-usuario" aria-label="Entrar">
-        <i data-lucide="circle-user"></i>Minha Conta
-      </a>
+      <a href="conta.html" class="btn-usuario" aria-label="Minha Conta">
+        <i data-lucide="circle-user"></i> Minha Conta</a>
     </div>
   </nav>
 </header>
@@ -93,23 +94,20 @@
 
         <p id="sem-resultado" class="sem-resultado" hidden>Nenhum aviso encontrado para essa pesquisa.</p>
 
-        <div class="aviso-card">
+        <div class="aviso-card" data-evento="enade-quest">
           <span class="selo2"><i data-lucide="info"></i> AVISOS GERAIS</span>
           <h3 class="titulo-aviso">INEP e ENADE - Questionário dos Ingressantes</h3>
           <p class="descricao-aviso">Ingressantes de ADS: não se esqueçam do Questionário do Estudante!
             O INEP solicita que os alunos ingressantes de 2026 preencham um questionário para conhecer melhor o perfil dos estudantes do ensino superior. O preenchimento é obrigatório e deve ser realizado até <strong>18/12/2026</strong>. É necessário ter uma conta gov.br para acessar.</p>
         </div>
-        <div class="aviso-card">
+        <div class="aviso-card" data-evento="expoads">
           <span class="selo2"><i data-lucide="info"></i> EVENTOS</span>
 
           <h3 class="titulo-aviso"> Venha visitar a EXPOADS - Feira de extensão, entre 16/11 a 19/11 no IFSP-BRA</h3>
 
           <p class="descricao-aviso">Não perca a oportunidade de prestigiar a EXPOADS e conhecer ideias que estão ajudando a construir novas perspectivas para a comunidade.</p>
-
-          <!-- <a href="#" target="_blank" class="btn-aviso">Saiba mais</a> -->
-
         </div>
-        <div class="aviso-card">
+        <div class="aviso-card" data-evento="estagio-web">
           <span class="selo2"><i data-lucide="info"></i>OPORTUNIDADES</span>
 
           <h3 class="titulo-aviso">Vaga de Estágio em Desenvolvimento Web (Presencial)</h3>
@@ -117,7 +115,6 @@
           <p class="descricao-aviso">Processo seletivo aberto para estudantes do curso Analise e Desenvolvimento de Sistemas a partir do 3º semestre. Bolsa auxílio + vale-transporte. Inscrições abertas até sexta-feira 27/11.</p>
 
           <a href="#" target="_blank" class="btn-aviso">Saiba mais</a>
-
         </div>
       </section>
     </div>
@@ -146,7 +143,6 @@
 
         <div class="grupo-campo">
           <label for="inOpcoes">Como você avalia essa plataforma?</label>
-          <!--Usei para teste <input type="number" min="0" step="5" id="inPlataforma" required placeholder="Selecione uma nota">-->
           <select id="inOpcoes" name="opcoes" required>
             <option value="" disabled selected>Selecione uma nota</option>
             <option value="1">1 - Precisa melhorar</option>
@@ -158,7 +154,6 @@
         </div>
         <div class="grupo-campo">
           <label for="inSugestao">Sua sugestão(opcional)</label>
-          <!--coloquei esse textarea para deixar como uma "caixa de texto" grande porque se colocasse o input type="text" ele seria muito pequeno-->
           <textarea id="inSugestao" rows="4" placeholder="O que você gostaria de ver aqui?"></textarea>
         </div>
         <button type="submit" class="botao-enviar">Enviar avaliação</button>
@@ -175,6 +170,8 @@
 
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/comunif.js"></script>
+<script src="js/avisos-agenda.js"></script>
 
 </body>
 </html>
