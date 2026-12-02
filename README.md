@@ -1,6 +1,6 @@
 # ComunIF · Campus Bragança Paulista
 
-Portal web estudantil desenvolvido para centralizar comunicados, grupos de estudo, calendário acadêmico, organização de tarefas e configurações de perfil dos alunos do **Instituto Federal de São Paulo (IFSP) – Câmpus Bragança Paulista**.
+Portal web estudantil desenvolvido para centralizar comunicados, grupos de estudo, calendário acadêmico, organização de tarefas e configurações de perfil dos alunos do **Instituto Federal de São Paulo (IFSP) – Câmpus Bragança Paulista**. Projeto desenvolvido como atividade de curricularização de extensão, buscando aplicar os conhecimentos adquiridos no curso.
 
 ## Funcionalidades
 
