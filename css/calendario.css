@@ -8,6 +8,29 @@
 .hero-calendario-conteudo {
   max-width: 1320px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.hero-calendario-texto {
+  min-width: 0;
+}
+
+.hero-calendario-visual {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.imagem-hero-calendario {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
 }
 
 .voltar-calendario {
@@ -343,6 +366,19 @@ body.modo-escuro .cat-evento  { color: #ccff90; }
 
 /* ===== RESPONSIVIDADE ===== */
 @media (max-width: 900px) {
+  .hero-calendario-conteudo {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-calendario-visual {
+    justify-content: flex-start;
+  }
+
+  .imagem-hero-calendario {
+    max-width: 260px;
+  }
+
   .resumo-dias-grid,
   .grade-compromissos {
     grid-template-columns: 1fr;
